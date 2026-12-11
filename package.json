@@ -1,0 +1,17 @@
+{
+  "name": "provincial-library-circulation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "省级总馆万行典藏借还虚拟表与跨库调拨服务（零运行时依赖，Node 原生 http + 原生 ESM）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server/server.js",
+    "test": "node --test test/",
+    "accept": "node --expose-gc scripts/accept.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

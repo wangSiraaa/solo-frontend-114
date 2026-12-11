@@ -1,0 +1,8 @@
+# 谢绝打包物与临时库：仓库只保留源文件与依赖说明
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.coverage/
+tmp/

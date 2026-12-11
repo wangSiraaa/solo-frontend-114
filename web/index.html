@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>省级总馆典藏流通台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>省级总馆 · 典藏借还流通台</h1>
+    <div class="topbar-meta" id="topbar-meta">开机现算数据加载中…</div>
+  </header>
+
+  <!-- 首访仅挂载分库概览磁贴；虚拟表模块点进详表后才按需拉取 -->
+  <main id="view-overview" class="overview">
+    <section class="tile-grid" id="tile-grid" aria-live="polite"></section>
+    <p class="hint">说明：首次进入只加载概览；点击任一磁贴或“进入借还详表”后，才动态拉取虚拟表模块。</p>
+  </main>
+
+  <main id="view-table" class="table-view" hidden>
+    <nav class="stack-tabs" id="stack-tabs" role="tablist" aria-label="馆藏分库切换"></nav>
+    <div class="vt-toolbar">
+      <span id="vt-status" class="vt-status"></span>
+      <span class="vt-kbd-hint">↑↓ 移动 · PgUp/PgDn 翻页 · Home/End 跳首尾 · 回车开调拨单 · Esc 回概览</span>
+    </div>
+    <div class="vt-viewport" id="vt-viewport" tabindex="0" role="grid"
+         aria-rowcount="0" aria-label="万行典藏借还虚拟表">
+      <div class="vt-spacer" id="vt-spacer">
+        <div class="vt-header-row" id="vt-header-row">
+          <div class="vt-cell c-callno">索书号</div>
+          <div class="vt-cell c-title">题名</div>
+          <div class="vt-cell c-author">责任者</div>
+          <div class="vt-cell c-stack">所属库房</div>
+          <div class="vt-cell c-status">流通状态</div>
+          <div class="vt-cell c-time">更新时间</div>
+        </div>
+        <div class="vt-body" id="vt-body"></div>
+      </div>
+    </div>
+    <div class="vt-transfer" id="vt-transfer" role="status" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="/overview.js"></script>
+</body>
+</html>
